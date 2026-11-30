@@ -9,12 +9,15 @@ use Illuminate\Support\Facades\DB;
 
 class BorrowingController extends Controller
 {
-    // Day 5
-    public function index() {}
+    public function index()
+    {
+        $borrowings = Borrowing::with('book')->latest('borrowed_at')->get();
+
+        return view('borrowings.index', compact('borrowings'));
+    }
 
     public function create()
     {
-        // Only books with copies left appear in the dropdown
         $books = Book::where('copies_available', '>', 0)->orderBy('title')->get();
 
         return view('borrowings.create', compact('books'));
@@ -26,7 +29,7 @@ class BorrowingController extends Controller
             'book_id' => ['required', 'exists:books,id'],
             'borrower_name' => ['required', 'string', 'max:255'],
             'borrower_id_number' => ['required', 'string', 'max:255'],
-            'due_date' => ['required', 'date', 'after:today'], // Business Rule #2
+            'due_date' => ['required', 'date', 'after:today'],
         ]);
 
         $book = Book::findOrFail($validated['book_id']);
@@ -37,7 +40,6 @@ class BorrowingController extends Controller
                 ->with('error', 'No copies of this book are available.');
         }
 
-        // Both changes succeed together, or neither does
         DB::transaction(function () use ($book, $validated) {
             $book->borrowings()->create($validated + ['borrowed_at' => today()]);
             $book->decrement('copies_available');
@@ -47,6 +49,19 @@ class BorrowingController extends Controller
             ->with('success', 'Book borrowed successfully.');
     }
 
-    // Day 5
-    public function returnBook(Borrowing $borrowing) {}
+    public function returnBook(Borrowing $borrowing)
+    {
+        // Business Rule #5
+        if ($borrowing->returned_at) {
+            return back()->with('error', 'This book has already been returned.');
+        }
+
+        DB::transaction(function () use ($borrowing) {
+            $borrowing->update(['returned_at' => today()]);
+            $borrowing->book->increment('copies_available');
+        });
+
+        return redirect()->route('borrowings.index')
+            ->with('success', 'Book returned successfully.');
+    }
 }

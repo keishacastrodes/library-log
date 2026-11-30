@@ -13,28 +13,19 @@
             <a class="navbar-brand" href="{{ route('books.index') }}">Library Log</a>
 
             <ul class="navbar-nav">
-                <li class="nav-item">
-                    <a href="{{ route('books.index') }}"
-                       @class(['nav-link', 'active' => request()->routeIs('books.*')])
-                       @if (request()->routeIs('books.*')) aria-current="page" @endif>
-                        Books
-                    </a>
-                </li>
-                {{-- These two become named routes on Day 4 --}}
-                <li class="nav-item">
-                    <a href="{{ url('/borrowings/create') }}"
-                       @class(['nav-link', 'active' => request()->is('borrowings/create')])
-                       @if (request()->is('borrowings/create')) aria-current="page" @endif>
-                        Borrow a Book
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="{{ url('/borrowings') }}"
-                       @class(['nav-link', 'active' => request()->is('borrowings')])
-                       @if (request()->is('borrowings')) aria-current="page" @endif>
-                        Borrowing Log
-                    </a>
-                </li>
+                @foreach ([
+                    'books.index' => ['Books', 'books.*'],
+                    'borrowings.create' => ['Borrow a Book', 'borrowings.create'],
+                    'borrowings.index' => ['Borrowing Log', 'borrowings.index'],
+                ] as $route => [$label, $pattern])
+                    <li class="nav-item">
+                        <a href="{{ route($route) }}"
+                           @class(['nav-link', 'active' => request()->routeIs($pattern)])
+                           @if (request()->routeIs($pattern)) aria-current="page" @endif>
+                            {{ $label }}
+                        </a>
+                    </li>
+                @endforeach
             </ul>
         </nav>
     </header>
