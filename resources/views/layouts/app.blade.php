@@ -5,8 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Library Log')</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{{ asset('css/style.css') }}" rel="stylesheet">
+</head>
 <body class="d-flex flex-column min-vh-100">
-    <header class="bg-dark" data-bs-theme="dark">
+    <header class="site-header" data-bs-theme="dark">
         <nav class="container navbar navbar-expand justify-content-start gap-3 px-3" aria-label="Main navigation">
             <a class="navbar-brand" href="{{ route('books.index') }}">Library Log</a>
 
