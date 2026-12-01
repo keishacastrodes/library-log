@@ -5,6 +5,20 @@
 @section('content')
     <h1 class="mb-3">Borrowing Log</h1>
 
+    <nav class="mb-3" aria-label="Filter by status">
+        @foreach (['all' => 'All', 'borrowed' => 'Borrowed', 'overdue' => 'Overdue', 'returned' => 'Returned'] as $value => $label)
+            <a href="{{ route('borrowings.index', ['status' => $value]) }}"
+               @class([
+                   'btn btn-sm',
+                   'btn-primary' => $status === $value,
+                   'btn-outline-secondary' => $status !== $value,
+               ])
+               @if ($status === $value) aria-current="page" @endif>
+                {{ $label }}
+            </a>
+        @endforeach
+    </nav>
+
     <section class="panel table-responsive" aria-label="Borrowing records">
         <table class="table">
             <thead>
@@ -46,7 +60,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="7" class="text-center">No borrowing records yet.</td>
+                        <td colspan="7" class="text-center">No records found.</td>
                     </tr>
                 @endforelse
             </tbody>

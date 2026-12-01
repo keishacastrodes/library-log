@@ -9,11 +9,26 @@ use Illuminate\Support\Facades\DB;
 
 class BorrowingController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $borrowings = Borrowing::with('book')->latest('borrowed_at')->get();
+        // Reads the filter from the address, e.g. ?status=overdue
+        $status = $request->query('status', 'all');
 
-        return view('borrowings.index', compact('borrowings'));
+        $query = Borrowing::with('book')->latest('borrowed_at');
+
+        if ($status === 'borrowed') {
+            $query->whereNull('returned_at')->whereDate('due_date', '>=', today());
+        } elseif ($status === 'overdue') {
+            $query->whereNull('returned_at')->whereDate('due_date', '<', today());
+        } elseif ($status === 'returned') {
+            $query->whereNotNull('returned_at');
+        } else {
+            $status = 'all';
+        }
+
+        $borrowings = $query->get();
+
+        return view('borrowings.index', compact('borrowings', 'status'));
     }
 
     public function create()
@@ -29,7 +44,7 @@ class BorrowingController extends Controller
             'book_id' => ['required', 'exists:books,id'],
             'borrower_name' => ['required', 'string', 'max:255'],
             'borrower_id_number' => ['required', 'string', 'max:255'],
-            'due_date' => ['required', 'date', 'after:today'],
+            'due_date' => ['required', 'date', 'after:today'], // Business Rule #2
         ]);
 
         $book = Book::findOrFail($validated['book_id']);
