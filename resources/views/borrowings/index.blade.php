@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('title', 'Borrowing Log')
@@ -5,11 +6,11 @@
 @section('content')
     <h1 class="mb-3">Borrowing Log</h1>
 
-    <nav class="mb-3" aria-label="Filter by status">
+    <nav class="mb-3 borrowing-filters" aria-label="Filter by status">
         @foreach (['all' => 'All', 'borrowed' => 'Borrowed', 'overdue' => 'Overdue', 'returned' => 'Returned'] as $value => $label)
             <a href="{{ route('borrowings.index', ['status' => $value]) }}"
                @class([
-                   'btn btn-sm',
+                   'btn btn-sm borrowing-filter',
                    'btn-primary' => $status === $value,
                    'btn-outline-secondary' => $status !== $value,
                ])
@@ -19,8 +20,8 @@
         @endforeach
     </nav>
 
-    <section class="panel table-responsive" aria-label="Borrowing records">
-        <table class="table">
+    <section class="panel table-responsive borrowing-panel" aria-label="Borrowing records">
+        <table class="table borrowing-table">
             <thead>
                 <tr>
                     <th scope="col">Book</th>
@@ -34,7 +35,7 @@
             </thead>
             <tbody>
                 @forelse ($borrowings as $borrowing)
-                    <tr @class(['table-danger' => $borrowing->status === 'Overdue'])>
+                    <tr @class(['overdue-row' => $borrowing->status === 'Overdue'])>
                         <td class="fw-semibold">{{ $borrowing->book->title }}</td>
                         <td>{{ $borrowing->borrower_name }}</td>
                         <td>{{ $borrowing->borrower_id_number }}</td>
@@ -42,10 +43,10 @@
                         <td>{{ $borrowing->due_date->format('M d, Y') }}</td>
                         <td>
                             <span @class([
-                                'badge',
-                                'text-bg-primary' => $borrowing->status === 'Borrowed',
-                                'text-bg-danger' => $borrowing->status === 'Overdue',
-                                'text-bg-success' => $borrowing->status === 'Returned',
+                                'badge borrowing-status',
+                                'status-borrowed' => $borrowing->status === 'Borrowed',
+                                'status-overdue' => $borrowing->status === 'Overdue',
+                                'status-returned' => $borrowing->status === 'Returned',
                             ])>{{ $borrowing->status }}</span>
                         </td>
                         <td>

@@ -27,7 +27,7 @@
     <section class="panel table-responsive">
         <h2 class="h4">Borrowing History</h2>
 
-        <table class="table">
+        <table class="table borrowing-history-table">
             <thead>
                 <tr>
                     <th scope="col">Borrower</th>
@@ -40,7 +40,7 @@
             </thead>
             <tbody>
                 @forelse ($book->borrowings as $borrowing)
-                    <tr @class(['table-danger' => $borrowing->status === 'Overdue'])>
+                    <tr @class(['overdue-history-row' => $borrowing->status === 'Overdue'])>
                         <td>{{ $borrowing->borrower_name }}</td>
                         <td>{{ $borrowing->borrower_id_number }}</td>
                         <td>{{ $borrowing->borrowed_at->format('M d, Y') }}</td>
