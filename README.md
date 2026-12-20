@@ -63,3 +63,38 @@ Main Database Tables
 Developer
 
 Developed individually as a Laravel mini project for academic purposes.
+
+Screenshots
+
+1. Books List
+![Books List](screenshots/Books-list.png)
+![Books List](screenshots/Book-list2.png)
+![Books List](screenshots/Book-list3.png)
+
+2. Add Book
+![Add Book](screenshots/Add-Book.png)
+
+3. Edit Book
+![Edit Book](screenshots/Edit-Book.png)
+![Edit Book](screenshots/Edit-Book1.png)
+![Edit Book](screenshots/Edit-Book2.png)
+![Edit Book](screenshots/Edit-Book3.png)
+
+4. Book Details
+![Book Details](screenshots/Book-Details.png)
+![Book Details](screenshots/Book-Details1.png)
+
+5. Borrow a Book
+![Borrow a Book](screenshots/Borrow-a-book.png)
+
+6. Borrowing Log
+![Borrowing Log](screenshots/borrowing-log.png)
+![Borrowing Log](screenshots/borrowing-log1.png)
+
+7. Overdue Records
+![Overdue Records](screenshots/Overdue-records.png)
+
+8. Returned Book
+![Returned Book](screenshots/Returned-book.png)
+![Returned Book](screenshots/Returned-book1.png)
+![Returned Book](screenshots/Returned-book3.png)
