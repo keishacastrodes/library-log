@@ -88,8 +88,8 @@ Screenshots
 ![Borrow a Book](screenshots/Borrow-a-book.png)
 
 6. Borrowing Log
-![Borrowing Log](screenshots/borrowing-log.png)
-![Borrowing Log](screenshots/borrowing-log1.png)
+![Borrowing Log](screenshots/Borrowing-log.png)
+![Borrowing Log](screenshots/Borrowing-log1.png)
 
 7. Overdue Records
 ![Overdue Records](screenshots/Overdue-records.png)
